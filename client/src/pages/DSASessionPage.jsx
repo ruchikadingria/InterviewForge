@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import axios from "axios";
+import API_BASE_URL from "../lib/api";
 import AppShell, { ErrorState, LoadingState } from "../components/AppShell";
 
 const LANGUAGE_CONFIG = {
@@ -92,7 +93,7 @@ const DSASessionPage = () => {
         setMessage("");
 
         const response = await axios.get(
-          `http://localhost:8000/api/dsa/${sessionId}`,
+          `${API_BASE_URL}/api/dsa/${sessionId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -191,7 +192,7 @@ const DSASessionPage = () => {
       setMessage("");
 
       const response = await axios.post(
-        `http://localhost:8000/api/dsa/${sessionId}/save`,
+        `${API_BASE_URL}/api/dsa/${sessionId}/save`,
         {
           questionId,
           code: codes[questionId] || "",
@@ -234,7 +235,7 @@ const DSASessionPage = () => {
       }));
 
       const response = await axios.post(
-        `http://localhost:8000/api/dsa/${sessionId}/run`,
+        `${API_BASE_URL}/api/dsa/${sessionId}/run`,
         {
           questionId,
           code,
@@ -304,7 +305,7 @@ const DSASessionPage = () => {
 
       for (const question of session.questions) {
         await axios.post(
-          `http://localhost:8000/api/dsa/${sessionId}/save`,
+          `${API_BASE_URL}/api/dsa/${sessionId}/save`,
           {
             questionId: question._id,
             code: codes[question._id] || "",
@@ -319,7 +320,7 @@ const DSASessionPage = () => {
       }
 
       const response = await axios.post(
-        `http://localhost:8000/api/dsa/${sessionId}/submit`,
+        `${API_BASE_URL}/api/dsa/${sessionId}/submit`,
         {},
         {
           headers: {

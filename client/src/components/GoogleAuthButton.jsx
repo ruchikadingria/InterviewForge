@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import API_BASE_URL from "../lib/api";
 
 const SCRIPT_ID = "google-identity-services";
 
@@ -35,7 +36,7 @@ const GoogleAuthButton = ({ onAuthenticated, onError, context = "signin" }) => {
         client_id: clientId,
         callback: async ({ credential }) => {
           try {
-            const response = await axios.post("http://localhost:8000/api/auth/google", { credential });
+            const response = await axios.post(`${API_BASE_URL}/api/auth/google`, { credential });
             localStorage.setItem("token", response.data.token);
             onAuthenticated(response.data);
           } catch (error) {
