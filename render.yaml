@@ -19,7 +19,9 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
-      - key: PISTON_API_URL
+      - key: JDOODLE_CLIENT_ID
+        sync: false
+      - key: JDOODLE_CLIENT_SECRET
         sync: false
 
   - type: web

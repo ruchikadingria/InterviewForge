@@ -2,7 +2,7 @@ import { DSAQuestion } from "../models/DSAQuestion.js";
 import { DSASession } from "../models/DSASession.js";
 import { DSAResult } from "../models/DSAResult.js";
 import { evaluateDSASolutions } from "./aiService.js";
-import { executeCode } from "./pistonService.js";
+import { executeCode } from "./jdoodleService.js";
 
 const getRandomQuestionByDifficulty = async (difficulty) => {
   const questions = await DSAQuestion.aggregate([
@@ -297,7 +297,7 @@ export const runDSACode = async ({
   }
 
   console.log(
-    `Executing ${session.language} code using Piston...`
+    `Executing ${session.language} code using JDoodle...`
   );
 
   const executionResult = await executeCode({
@@ -306,7 +306,7 @@ export const runDSACode = async ({
     stdin,
   });
 
-  console.log("Piston code execution completed");
+  console.log("JDoodle code execution completed");
 
   return {
     questionId,
