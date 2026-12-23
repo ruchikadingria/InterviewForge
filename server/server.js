@@ -20,6 +20,16 @@ app.use(cors({
 
 app.use(express.json());
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    res.status(503).json({ message: "Database is temporarily unavailable" });
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/interview", interviewRoutes);
@@ -29,17 +39,11 @@ app.get("/", (req, res) => {
     res.send("hello word");
 })
 
-const startServer = async () => {
-    const conn = await connectDB();
-    if (conn) {
-        const port = process.env.PORT || 8000;
-        app.listen(port, "0.0.0.0", () => {
-            console.log(`Server is running on port ${port}`)
-        })
-    }
-    else {
-        console.log("Error");
-    }
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 8000;
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Server is running on port ${port}`);
+  });
 }
 
-startServer();
+export default app;
